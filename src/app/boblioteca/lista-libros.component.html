@@ -1,36 +1,96 @@
 <ActionBar title="Mi biblioteca"></ActionBar>
 
-<ScrollView>
-  <StackLayout padding="20">
+<GridLayout rows="auto, auto, auto, auto, *" padding="20">
+  <Label
+    row="0"
+    [text]="mensajePlataforma"
+    textWrap="true"
+    marginBottom="10">
+  </Label>
+
+  <StackLayout row="1" marginBottom="10">
+    <TextField
+      hint="Buscar por título o autor"
+      [(ngModel)]="textoBusqueda"
+      (ngModelChange)="buscar()"
+      appBusquedaValida
+      #busqueda="ngModel">
+    </TextField>
+
     <Label
-      [text]="mensajePlataforma"
-      textWrap="true"
-      marginBottom="20">
+      *ngIf="busqueda.hasError('busquedaCorta')"
+      text="Escribe al menos 3 caracteres."
+      color="#b91c1c"
+      textWrap="true">
     </Label>
-
-    <StackLayout
-      *ngFor="let libro of libros"
-      marginBottom="20"
-      padding="15"
-      backgroundColor="#eeeeee">
-
-      <Label
-        [text]="libro.titulo"
-        fontSize="20"
-        fontWeight="bold"
-        textWrap="true">
-      </Label>
-
-      <Label
-        [text]="libro.autor"
-        marginTop="5"
-        textWrap="true">
-      </Label>
-
-      <Button
-        text="Ver detalle"
-        (tap)="verDetalle(libro)">
-      </Button>
-    </StackLayout>
   </StackLayout>
-</ScrollView>
+
+  <Label
+    row="2"
+    [text]="mensajeActualizacion"
+    textWrap="true"
+    marginBottom="10">
+  </Label>
+
+  <Label
+    row="3"
+    [text]="'Libros encontrados: ' + librosFiltrados.length"
+    marginBottom="10">
+  </Label>
+
+  <PullToRefresh
+    row="4"
+    (refresh)="actualizarLista($any($event))">
+
+    <ListView
+      [items]="librosFiltrados"
+      (itemTap)="seleccionarLibro($any($event))"
+      separatorColor="#cccccc">
+
+      <ng-template let-libro="item">
+        <FlexboxLayout
+          flexDirection="column"
+          padding="15"
+          backgroundColor="#eeeeee">
+
+          <Label
+            [text]="libro.titulo"
+            fontSize="20"
+            fontWeight="bold"
+            textWrap="true">
+          </Label>
+
+          <Label
+            [text]="libro.autor"
+            marginTop="5"
+            textWrap="true">
+          </Label>
+
+          <Label
+            [text]="'Categoría: ' + (libro.categoria || 'Sin categoría')"
+            marginTop="5"
+            textWrap="true">
+          </Label>
+
+          <Button
+            text="Cambiar categoría"
+            (tap)="cambiarCategoria(libro)">
+          </Button>
+
+          <Button
+            text="Animar · Mantén pulsado para información"
+            textWrap="true"
+            (tap)="animarBoton($any($event))"
+            (longPress)="mostrarToast(libro.titulo + ' — ' + libro.autor)">
+          </Button>
+
+          <Label
+            text="Toca el título para ver el detalle"
+            color="#555555"
+            marginTop="10">
+          </Label>
+        </FlexboxLayout>
+      </ng-template>
+    </ListView>
+  </PullToRefresh>
+</GridLayout>

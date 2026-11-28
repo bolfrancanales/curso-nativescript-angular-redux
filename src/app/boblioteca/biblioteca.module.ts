@@ -1,11 +1,17 @@
-import { NgModule, NO_ERRORS_SCHEMA } from '@angular/core';
+import { NgModule, NO_ERRORS_SCHEMA } from '@angular/core'
 import {
   NativeScriptCommonModule,
-  NativeScriptRouterModule
-} from '@nativescript/angular';
+  NativeScriptFormsModule,
+  NativeScriptRouterModule,
+  registerElement
+} from '@nativescript/angular'
 
-import { ListaLibrosComponent } from './lista-libros.component';
-import { DetalleLibroComponent } from './detalle-libro.component';
+import { PullToRefresh } from '@nativescript-community/ui-pulltorefresh'
+
+import { ListaLibrosComponent } from './lista-libros.component'
+import { DetalleLibroComponent } from './detalle-libro.component'
+
+registerElement('PullToRefresh', () => PullToRefresh)
 
 @NgModule({
   declarations: [
@@ -14,6 +20,7 @@ import { DetalleLibroComponent } from './detalle-libro.component';
   ],
   imports: [
     NativeScriptCommonModule,
+    NativeScriptFormsModule,
     NativeScriptRouterModule.forChild([
       {
         path: '',
