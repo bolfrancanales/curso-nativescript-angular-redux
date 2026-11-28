@@ -1,0 +1,36 @@
+<ActionBar title="Mi biblioteca"></ActionBar>
+
+<ScrollView>
+  <StackLayout padding="20">
+    <Label
+      [text]="mensajePlataforma"
+      textWrap="true"
+      marginBottom="20">
+    </Label>
+
+    <StackLayout
+      *ngFor="let libro of libros"
+      marginBottom="20"
+      padding="15"
+      backgroundColor="#eeeeee">
+
+      <Label
+        [text]="libro.titulo"
+        fontSize="20"
+        fontWeight="bold"
+        textWrap="true">
+      </Label>
+
+      <Label
+        [text]="libro.autor"
+        marginTop="5"
+        textWrap="true">
+      </Label>
+
+      <Button
+        text="Ver detalle"
+        (tap)="verDetalle(libro)">
+      </Button>
+    </StackLayout>
+  </StackLayout>
+</ScrollView>

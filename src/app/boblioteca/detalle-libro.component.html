@@ -1,0 +1,24 @@
+<ActionBar title="Detalle del libro"></ActionBar>
+
+<StackLayout padding="20">
+  <Label
+    [text]="libro?.titulo"
+    fontSize="24"
+    fontWeight="bold"
+    textWrap="true">
+  </Label>
+
+  <Label
+    [text]="libro?.autor"
+    fontSize="18"
+    marginTop="10">
+  </Label>
+
+  <Label
+    [text]="libro?.descripcion"
+    marginTop="20"
+    textWrap="true">
+  </Label>
+
+  <Button text="Volver" (tap)="volver()"></Button>
+</StackLayout>

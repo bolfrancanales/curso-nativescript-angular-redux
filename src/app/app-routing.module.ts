@@ -24,6 +24,11 @@ const routes: Routes = [
     path: 'settings',
     loadChildren: () => import('~/app/settings/settings.module').then((m) => m.SettingsModule),
   },
+  {
+  path: 'biblioteca',
+  loadChildren: () =>
+    import('./boblioteca/biblioteca.module').then((m) => m.BibliotecaModule),
+},
 ]
 
 @NgModule({
